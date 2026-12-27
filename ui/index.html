@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' https: data:">
+<title>MD Reader</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="app.css">
+</head>
+<body>
+<header class="bar">
+  <button class="ib" id="bSide" data-ti="side" data-key="Ctrl+B"><i>&#xE90C;</i></button>
+  <button class="ib" id="bBack" data-ti="back" data-key="Alt+←" disabled><i>&#xE72B;</i></button>
+  <button class="ib" id="bFwd" data-ti="fwd" data-key="Alt+→" disabled><i>&#xE72A;</i></button>
+  <div class="crumb" id="crumb"></div>
+  <button class="ib doc-only" id="bFind" data-ti="findDoc" data-key="Ctrl+F"><i>&#xE721;</i></button>
+  <button class="ib doc-only" id="bRaw" data-ti="raw" aria-pressed="false"><i>&#xE943;</i></button>
+  <button class="ib doc-only" id="bReveal" data-ti="reveal"><i>&#xE838;</i></button>
+  <button class="ib aa" id="bAa" data-ti="display">Aa</button>
+  <div class="caps">
+    <button id="wMin" data-al="min"><i>&#xE921;</i></button><button id="wMax" data-al="max"><i>&#xE922;</i></button><button id="wClose" data-al="close"><i>&#xE8BB;</i></button>
+  </div>
+</header>
+
+<div class="main">
+  <aside id="side">
+    <label class="seek"><i>&#xE721;</i><input id="q" type="text" data-ph="seek" spellcheck="false" autocomplete="off"><kbd>Ctrl K</kbd><button id="qx" data-al="clear" hidden><i>&#xE711;</i></button></label>
+    <div id="tree" class="list" tabindex="0" role="tree" data-al="files"></div>
+    <div id="hits" class="list" hidden></div>
+    <div id="picked" hidden><span></span><button class="pb" data-act="together" data-t="together"></button><button class="pb" data-act="copy" data-t="copyText"></button><button class="ib" data-act="clear" data-ti="unselect" data-key="Esc"><i>&#xE711;</i></button></div>
+    <footer><button class="pb" id="addDir" data-ti="openDir"><i>&#xE8F4;</i><span data-t="addDir"></span></button><button class="pb" id="addFile" data-ti="openFile"><i>&#xE8A5;</i><span data-t="addFile"></span></button></footer>
+    <div id="grip" aria-hidden="true"></div>
+  </aside>
+
+  <main id="paper">
+    <div id="scroll" tabindex="-1"><div class="sheet"><article id="doc"></article><nav id="toc" data-al="toc"></nav></div></div>
+    <div id="empty" hidden>
+      <h1 data-t="dropHere"></h1>
+      <p data-t="dropHint"></p>
+      <div><button class="pb main-b" data-do="dir" data-t="openDir"></button><button class="pb" data-do="file" data-t="openFile"></button></div>
+    </div>
+    <form id="findbar" hidden><i>&#xE721;</i><input id="fq" type="text" data-ph="findDoc" spellcheck="false" autocomplete="off"><span id="fn"></span><button type="button" class="ib" id="fPrev" data-ti="prev" data-key="Shift+Enter"><i>&#xE70E;</i></button><button type="submit" class="ib" data-ti="next" data-key="Enter"><i>&#xE70D;</i></button><button type="button" class="ib" id="fx" data-ti="close" data-key="Esc"><i>&#xE711;</i></button></form>
+    <button id="toast" hidden></button>
+    <div id="drop" data-t="release"></div>
+  </main>
+</div>
+
+<div id="menu" popover></div>
+<div id="pop" popover>
+  <div class="row"><span data-t="size"></span><div class="step"><button data-fs="-1" data-al="smaller">−</button><output id="fsv">16</output><button data-fs="1" data-al="larger">＋</button></div></div>
+  <div class="row"><span data-t="width"></span><div class="seg" data-key="measure"><button data-v="s" data-t="narrow"></button><button data-v="m" data-t="medium"></button><button data-v="l" data-t="wide"></button></div></div>
+  <div class="row"><span data-t="font"></span><div class="seg" data-key="face"><button data-v="sans" data-t="sans"></button><button data-v="serif" data-t="serif"></button></div></div>
+  <div class="row"><span data-t="theme"></span><div class="seg" data-key="theme"><button data-v="auto" data-t="system"></button><button data-v="light" data-t="light"></button><button data-v="dark" data-t="dark"></button></div></div>
+  <div class="row"><span data-t="language"></span><div class="seg" data-key="lang"><button data-v="auto" data-t="auto"></button><button data-v="zh" lang="zh-CN">中文</button><button data-v="en" lang="en">English</button><button data-v="ja" lang="ja">日本語</button></div></div>
+  <button class="pb wide" id="reg" data-t="register"></button>
+</div>
+<script src="markdown-it.min.js"></script>
+<script src="i18n.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

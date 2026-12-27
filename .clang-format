@@ -1,0 +1,11 @@
+Language: CSharp
+BasedOnStyle: Microsoft
+IndentWidth: 4
+ColumnLimit: 130
+BreakBeforeBraces: Attach
+AllowShortFunctionsOnASingleLine: All
+AllowShortIfStatementsOnASingleLine: WithoutElse
+AllowShortLoopsOnASingleLine: true
+AllowShortBlocksOnASingleLine: Always
+AllowShortCaseLabelsOnASingleLine: true
+SpacesBeforeTrailingComments: 2
