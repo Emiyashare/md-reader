@@ -619,7 +619,7 @@ function branch(r, n, rel) {
       dir = abs(r, k),
       op = !!S.open[dir];
     const d = el('div', 'r dir' + (op ? ' open' : '') + (!op && dotted(dir) ? ' new file' : ''));
-    d.dir = dir;
+    d.folder = dir;
     d.node = [r, c, k];
     d.append(icon('\uE76C'), el('span', '', name));
     out.push(d);
@@ -636,7 +636,7 @@ function draw() {
     out = [];
   const head = (name, key, title, x) => {
     const h = el('div', 'r root' + (S.open[key] === false ? '' : ' open'));
-    h.dir = key;
+    h.folder = key;
     h.root = true;
     h.title = title;
     const b = el('button', 'x', '\uE711');
@@ -710,9 +710,9 @@ const rows = () => $$('.r.file:not(.dir)', tree);
 tree.addEventListener('click', (e) => {
   const r = e.target.closest('.r');
   if (!r) return;
-  rowAt = r.path || r.dir;
+  rowAt = r.path || r.folder;
   if (!r.path) {
-    S.open[r.dir] = r.root ? S.open[r.dir] === false : !S.open[r.dir];
+    S.open[r.folder] = r.root ? S.open[r.folder] === false : !S.open[r.folder];
     draw();
     return save();
   }
@@ -782,7 +782,7 @@ tree.addEventListener('contextmenu', (e) => {
   e.preventDefault();
   const r = e.target.closest('.r');
   if (!r) return;
-  const root = r.root && S.roots.find((x) => x.path === r.dir);
+  const root = r.root && S.roots.find((x) => x.path === r.folder);
   const ps = r.path
       ? sel.has(r.path) && sel.size > 1
         ? inOrder(sel)
@@ -792,7 +792,7 @@ tree.addEventListener('contextmenu', (e) => {
         : root
           ? allIn(root, root.tree, '')
           : [...S.loose],
-    one = r.path || (r.dir !== '*' && r.dir),
+    one = r.path || (r.folder !== '*' && r.folder),
     it = [];
   if (ps.length > 1) it.push(['\uE736', L.togetherN(ps.length), () => together(ps)]);
   else if (r.path) it.push(['\uE8A5', L.open, () => show(ps)]);
@@ -815,12 +815,12 @@ tree.addEventListener('keydown', (e) => {
   if (!/^Arrow/.test(e.key) || e.altKey) return;
   e.preventDefault();
   const a = $$('.r', tree);
-  let i = a.findIndex((r) => (r.path || r.dir) === rowAt);
+  let i = a.findIndex((r) => (r.path || r.folder) === rowAt);
   if (i < 0) i = a.findIndex((r) => r.classList.contains('on'));
   if (e.key === 'ArrowLeft' || e.key === 'ArrowRight') {
     const r = a[i];
-    if (r?.dir) {
-      S.open[r.dir] = e.key === 'ArrowRight';
+    if (r?.folder) {
+      S.open[r.folder] = e.key === 'ArrowRight';
       draw();
       save();
     }
@@ -828,7 +828,7 @@ tree.addEventListener('keydown', (e) => {
   }
   const r = a[Math.max(0, Math.min(a.length - 1, i + (e.key === 'ArrowDown' ? 1 : -1)))];
   if (!r) return;
-  rowAt = r.path || r.dir;
+  rowAt = r.path || r.folder;
   r.scrollIntoView({ block: 'nearest' });
   if (r.path) show([r.path]);
 });

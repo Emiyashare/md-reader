@@ -12,7 +12,7 @@ using System.Windows.Forms;
 
 [assembly:AssemblyTitle("MD Reader")]
 [assembly:AssemblyProduct("MD Reader")]
-[assembly:AssemblyVersion("1.0.0.0")]
+[assembly:AssemblyVersion("1.0.1.0")]
 
 static class Program {
     [DllImport("user32.dll")]

@@ -22,7 +22,7 @@ It only reads. Your documents are never changed.
 
 ## Install
 
-1. Download `MdReader-1.0.0.zip` from [Releases](https://github.com/Emiyashare/md-reader/releases/latest).
+1. Download `MdReader-1.0.1.zip` from [Releases](https://github.com/Emiyashare/md-reader/releases/latest).
 2. Unzip it into a folder of your choice.
 3. Start `MdReader.exe`, then drop a folder or files into the window.
 

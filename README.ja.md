@@ -22,7 +22,7 @@
 
 ## インストール
 
-1. [Releases](https://github.com/Emiyashare/md-reader/releases/latest) から `MdReader-1.0.0.zip` をダウンロードします。
+1. [Releases](https://github.com/Emiyashare/md-reader/releases/latest) から `MdReader-1.0.1.zip` をダウンロードします。
 2. 好きなフォルダーに展開します。
 3. `MdReader.exe` を起動し、フォルダーやファイルをウィンドウにドロップします。
 

@@ -22,7 +22,7 @@
 
 ## 安装
 
-1. 从 [Releases](https://github.com/Emiyashare/md-reader/releases/latest) 下载 `MdReader-1.0.0.zip`。
+1. 从 [Releases](https://github.com/Emiyashare/md-reader/releases/latest) 下载 `MdReader-1.0.1.zip`。
 2. 解压到你想放的文件夹。
 3. 打开 `MdReader.exe`，把文件夹或文件拖进窗口。
 
