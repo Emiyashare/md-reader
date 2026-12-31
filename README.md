@@ -12,6 +12,7 @@ A Windows app for reading the Markdown and text files on your computer. Headings
 - **Shows what changed.** While a document is open, changed paragraphs get a red line in the margin. Files that changed since you last read them get a red dot in the list.
 - **Reads several files as one.** Select files with Ctrl or Shift, then read them one after another on one page or copy all of their text.
 - **Searches names and text** across every open folder, and within the page.
+- **Shows the length.** The word count is next to the file name. In Chinese and Japanese text every character counts as one.
 - **Copies with the source.** Right-click selected text to copy it with the file name and line number.
 - **Works with Japanese and Chinese text.** Bold next to Japanese or Chinese characters is recognised, and Shift_JIS, GB18030 and UTF-16 files open correctly.
 - **Looks the way you like.** Text size, line width, sans or serif, light or dark. The interface is in English, Chinese and Japanese.
@@ -22,7 +23,7 @@ It only reads. Your documents are never changed.
 
 ## Install
 
-1. Download `MdReader-1.0.1.zip` from [Releases](https://github.com/Emiyashare/md-reader/releases/latest).
+1. Download `MdReader-1.1.0.zip` from [Releases](https://github.com/Emiyashare/md-reader/releases/latest).
 2. Unzip it into a folder of your choice.
 3. Start `MdReader.exe`, then drop a folder or files into the window.
 
