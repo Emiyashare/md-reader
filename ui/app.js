@@ -186,6 +186,16 @@ function toHtml(text, path) {
   return fm + (/\.txt$/i.test(path) ? TXT : MD).render(text);
 }
 
+const WIDE = '\\u2190-\\u2BFF\\u2E80-\\u9FFF\\uF900-\\uFAFF\\uFF00-\\uFFEF\\u{20000}-\\u{3FFFF}',
+  UNIT = new RegExp(`(?!\\u3000)[${WIDE}]|[^\\s${WIDE}]+`, 'gu'); // one Chinese or Japanese character, or one run of anything else: an English word, a number
+const tally = (shown) =>
+  (
+    shown
+      .replace(/<(br|\/div)>/g, ' ')
+      .replace(/<[^>]*>/g, '')
+      .match(UNIT) || []
+  ).length; // of the text as shown, without the Markdown signs
+
 // ── The page ──
 let cur = [],
   hist = [],
@@ -198,8 +208,10 @@ function part(g, named) {
   const s = el('section', 'part');
   s.path = g.path;
   s.text = g.text;
+  const shown = toHtml(g.text, g.path);
+  s.count = tally(shown);
   if (raw) s.append(el('pre', 'rawtext', g.text));
-  else s.innerHTML = toHtml(g.text, g.path);
+  else s.innerHTML = shown;
   for (const t of $$('table', s)) {
     const w = el('div', 'tb');
     t.replaceWith(w);
@@ -301,10 +313,9 @@ async function show(paths, o = {}) {
   return true;
 }
 function lay() {
-  // what follows from the text: its language, the outline, the path on top
-  const t = $$('.part', art)
-      .map((g) => g.text)
-      .join(''),
+  // what follows from the text: its language, the outline, the path and the length on top
+  const ps = $$('.part', art),
+    t = ps.map((g) => g.text).join(''),
     many = (re) => (t.match(re) || []).length * 40 > t.length;
   art.lang = many(/[\u3041-\u30FA]/g) ? 'ja' : many(/[\u4E00-\u9FFF]/g) ? 'zh-CN' : 'en';
   document.body.classList.toggle('nodoc', !cur.length);
@@ -323,6 +334,7 @@ function lay() {
     c.append(el('b', '', L.many(cur.length)));
     c.title = '';
   }
+  if (cur.length) c.append(el('small', '', L.length(ps.reduce((n, g) => n + g.count, 0))));
   tell('title', { name: cur.length === 1 ? base(cur[0]) : cur.length ? L.many(cur.length) : '' });
   heads = raw ? [] : $$(cur.length > 1 ? '.part-name,h1,h2,h3' : 'h1,h2,h3,h4', art);
   if (heads.length > 260) heads = heads.filter((h) => !/H[34]/.test(h.tagName));
